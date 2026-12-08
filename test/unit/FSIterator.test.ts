@@ -1076,9 +1076,9 @@ import { stringStartsWith } from '../lib/compat.ts';
       it('should propagate errors (default)', (done) => {
         const iterator = new Iterator(TEST_DIR, {
           filter: (_entry, callback) => {
-            setTimeout(() => {
+            nextTick(() => {
               callback(new Error('Failed'));
-            }, 10);
+            });
           },
           callbacks: true,
         });
@@ -1096,9 +1096,9 @@ import { stringStartsWith } from '../lib/compat.ts';
 
         const iterator = new Iterator(TEST_DIR, {
           filter: (_entry, callback) => {
-            setTimeout(() => {
+            nextTick(() => {
               callback(new Error('Failed'));
-            }, 10);
+            });
           },
           callbacks: true,
         });
@@ -1124,9 +1124,9 @@ import { stringStartsWith } from '../lib/compat.ts';
 
         const iterator = new Iterator(TEST_DIR, {
           filter: (_entry, callback) => {
-            setTimeout(() => {
+            nextTick(() => {
               callback(new Error('Failed'));
-            }, 10);
+            });
           },
           callbacks: true,
         });
@@ -1635,9 +1635,9 @@ import { stringStartsWith } from '../lib/compat.ts';
         const iterator = new Iterator(TEST_DIR, {
           filter: (entry, callback) => {
             spys(entry.stats as fs.Stats);
-            setTimeout(() => {
+            nextTick(() => {
               callback(undefined, false);
-            }, 10);
+            });
           },
           callbacks: true,
         });
@@ -1658,9 +1658,9 @@ import { stringStartsWith } from '../lib/compat.ts';
         const iterator = new Iterator(TEST_DIR, {
           filter: (entry, callback) => {
             spys(entry.stats as fs.Stats);
-            setTimeout(() => {
+            nextTick(() => {
               callback(undefined, entry.path !== 'dir2');
-            }, 10);
+            });
           },
           callbacks: true,
         });
@@ -1681,9 +1681,9 @@ import { stringStartsWith } from '../lib/compat.ts';
         const iterator = new Iterator(TEST_DIR, {
           filter: (entry, callback) => {
             spys(entry.stats as fs.Stats);
-            setTimeout(() => {
+            nextTick(() => {
               callback(undefined, !entry.stats?.isDirectory() || stringStartsWith(entry.path, TEST_DIR_PATH));
-            }, 10);
+            });
           },
           callbacks: true,
         });
@@ -1839,9 +1839,9 @@ import { stringStartsWith } from '../lib/compat.ts';
             spys(entry.stats as fs.Stats);
             assert.ok(entry);
             assert.ok(callback);
-            setTimeout(() => {
+            nextTick(() => {
               callback(undefined, false);
-            }, 10);
+            });
           },
           { callbacks: true, concurrency: 1 },
           (err?: Error | null) => {
@@ -2394,9 +2394,9 @@ import { stringStartsWith } from '../lib/compat.ts';
 
           const iterator = new Iterator(TEST_DIR, {
             filter: (entry, callback) => {
-              setTimeout(() => {
+              nextTick(() => {
                 callback(undefined, !entry.stats?.isDirectory());
-              }, 10);
+              });
             },
             callbacks: true,
             lstat: true,

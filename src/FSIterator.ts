@@ -37,8 +37,16 @@ export default class FSIterator extends StackBaseIterator<Entry, Entry> {
       if (err) return this.end(err);
       if (files.length) {
         const stackItems = files.map((x) => depthFirst.bind(undefined, { path: undefined, depth: 0, basename: x as unknown as string | Stats | BigIntStats | Dirent })).reverse();
-        (this.push as (...args: unknown[]) => void).apply(this, stackItems);
+        this.pushList(stackItems);
       }
     });
+  }
+
+  // A directory listing can exceed the engine's argument limit, so only the last item goes through push.
+  // The earlier ones go straight on the stack, so no processor runs before the whole list is there.
+  pushList(items: unknown[]): void {
+    const fns = items as Parameters<FSIterator['push']>[0][];
+    for (let i = 0; i < fns.length - 1; i++) this.stack.push(fns[i]);
+    this.push(fns[fns.length - 1]);
   }
 }

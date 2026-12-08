@@ -31,7 +31,7 @@ export default function depthFirst<_T>(item: StackEntry, iterator: Iterator, cal
         if (err || iterator.isDone()) return callback(err);
         if (files.length) {
           const stackItems = files.map((x) => depthFirst.bind(undefined, { path: entry.path, depth: depth + 1, basename: x as unknown as string | Stats | BigIntStats | Dirent<string> })).reverse();
-          (iterator.push as (...args: unknown[]) => void).apply(iterator, stackItems);
+          iterator.pushList(stackItems);
         }
         return callback(undefined, { done: false, value: entry });
       });
