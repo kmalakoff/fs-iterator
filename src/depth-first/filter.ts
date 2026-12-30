@@ -1,6 +1,6 @@
 import compat from 'async-compat';
 
-import type Iterator from '../FSIterator.ts';
+import type Iterator from '../fs-iterator.ts';
 import type { Entry, IteratorOptions } from '../types.ts';
 
 export type Callback = (error?: Error | null, keep?: boolean) => void;

@@ -2010,6 +2010,7 @@ import { stringStartsWith } from '../lib/compat.ts';
       it('forEach function is mandatory', async () => {
         const iterator = new Iterator(TEST_DIR);
         const promise = iterator.forEach((_entry: Entry): void => {});
+        // @ts-expect-error is-promise types describe its ES module build as CommonJS
         assert.ok(isPromise(promise));
         await promise;
         const iterator2 = new Iterator(TEST_DIR);
@@ -2021,6 +2022,7 @@ import { stringStartsWith } from '../lib/compat.ts';
         try {
           const iterator = new Iterator(TEST_DIR);
           const promise = iterator.forEach(undefined as unknown as EachFunction<Entry>);
+          // @ts-expect-error is-promise types describe its ES module build as CommonJS
           assert.ok(isPromise(promise));
         } catch (err) {
           assert.ok(!!err);

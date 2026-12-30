@@ -1,6 +1,6 @@
 import type { Dirent } from 'fs';
 import path from 'path';
-import type Iterator from '../FSIterator.ts';
+import type Iterator from '../fs-iterator.ts';
 import type { Entry, StackEntry } from '../types.ts';
 
 function join(left: string | undefined, right: string | undefined): string {

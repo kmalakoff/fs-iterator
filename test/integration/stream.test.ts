@@ -7,7 +7,7 @@ import statsSpys from 'fs-stats-spys';
 import oo from 'on-one';
 import path from 'path';
 import url from 'url';
-import IteratorStream from '../lib/IteratorStream.ts';
+import IteratorStream from '../lib/iterator-stream.ts';
 
 const __dirname = path.dirname(typeof __filename !== 'undefined' ? __filename : url.fileURLToPath(import.meta.url));
 const TEST_DIR = path.join(path.join(__dirname, '..', '..', '.tmp', 'test'));

@@ -1,8 +1,8 @@
 import type { BigIntStats, Dirent, Stats } from 'fs';
-import type Iterator from '../FSIterator.ts';
 import fsCompat from '../fs-compat/index.ts';
+import type Iterator from '../fs-iterator.ts';
 import type { Entry, StackEntry } from '../types.ts';
-import createEntry from './createEntry.ts';
+import createEntry from './create-entry.ts';
 import filter from './filter.ts';
 import stat from './stat.ts';
 

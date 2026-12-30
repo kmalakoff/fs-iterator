@@ -2,7 +2,7 @@ import type { BigIntStats, Dirent, Stats } from 'fs';
 import fs from 'fs';
 import path from 'path';
 import StackBaseIterator from 'stack-base-iterator';
-import depthFirst from './depthFirst/index.ts';
+import depthFirst from './depth-first/index.ts';
 import fsCompat from './fs-compat/index.ts';
 import type { Entry, IteratorOptions } from './types.ts';
 

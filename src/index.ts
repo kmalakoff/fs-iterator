@@ -1,4 +1,4 @@
 export * from './types.ts';
 
-import FSIterator from './FSIterator.ts';
+import FSIterator from './fs-iterator.ts';
 export default FSIterator;

@@ -1,5 +1,5 @@
-import type Iterator from '../FSIterator.ts';
 import fsCompat from '../fs-compat/index.ts';
+import type Iterator from '../fs-iterator.ts';
 import type { Entry, IteratorOptions } from '../types.ts';
 
 export type Callback = (error?: Error | null) => void;
